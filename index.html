@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>React Native Learning Path</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Beginner-friendly React Native learning guide: setup, project creation, components, and examples." />
+  <meta property="og:title" content="React Native Learning Path" />
+  <meta property="og:description"
+    content="Beginner-friendly React Native learning guide: setup, project creation, components, and examples." />
+  <link rel="icon" href="favicon.ico" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <div class="mobile-top-bar">
+    <button id="menuBtn" class="hamburger-btn" aria-label="Open menu">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+    <span class="mobile-app-title">React Native Learning</span>
+  </div>
+
+  <div class="app-container">
+    <nav class="toc" id="sidebar" aria-label="Table of contents">
+      <button id="closeSidebar" class="close-sidebar-btn">×</button>
+      <h2>Contents</h2>
+      <ul>
+        <li><a href="#prerequisites">Prerequisites</a></li>
+        <li><a href="#what-is-react-native">What is React Native?</a></li>
+        <li><a href="#create-project">Create a React Native Project</a></li>
+        <li><a href="#run-android">Run App on Android Emulator</a></li>
+        <li><a href="#project-files">Project Files</a></li>
+        <li><a href="#app-example">Basic App.js Example</a></li>
+        <li><a href="#basic-components">Basic Native Components</a></li>
+        <li><a href="#props">Props in React Native</a></li>
+        <li><a href="#state">State in React Native</a></li>
+        <li><a href="#conditional-rendering">Conditional Rendering</a></li>
+        <li><a href="#use-effect">useEffect & Lifecycle</a></li>
+        <li><a href="#networking">Networking (API Calls)</a></li>
+        <li><a href="#safe-area">SafeAreaView & SafeAreaProvider</a></li>
+        <li><a href="#styling">Styling in React Native</a></li>
+        <li><a href="#flexbox-layout">Layout with Flexbox</a></li>
+        <li><a href="#navigation">Navigation</a></li>
+        <li><a href="#folder-structure">Folder Structure Best Practices</a></li>
+      </ul>
+    </nav>
+
+    <div class="main-content">
+      <header>
+        <h1>React Native Learning Path <small></small></h1>
+        <p>This page explains how to start with React Native step by step, covering setup, project creation, running the
+          app, and core components.</p>
+      </header>
+
+      <main id="main">
+
+    <!-- PREREQUISITES -->
+    <section id="prerequisites">
+      <h2>Prerequisites</h2>
+      <ul>
+        <li>Basic JavaScript knowledge</li>
+        <li>Node.js (LTS version)</li>
+        <li>Java Development Kit (JDK)</li>
+        <li>npm or yarn</li>
+        <li>Basic understanding of React</li>
+      </ul>
+
+      <p>Check installed versions using the following commands:</p>
+
+      <pre><code class="language-bash">node -v
+v20.19.6
+
+java -version
+java version "17.0.12" 2024-07-16 LTS</code></pre>
+
+      <p>
+        These versions are recommended for smooth React Native and Android development.
+      </p>
+    </section>
+    <hr class="section-divider">
+
+    <!-- STEP 1 -->
+    <section id="what-is-react-native">
+      <h2>What is React Native?</h2>
+      <p>
+        React Native is a framework that allows you to build mobile applications
+        for Android and iOS using JavaScript and React.
+      </p>
+      <p>
+        It uses native components instead of HTML and CSS.
+      </p>
+    </section>
+    <hr class="section-divider">
+
+    <!-- STEP 2 -->
+    <section id="create-project">
+      <h2>Create a React Native Project</h2>
+
+      <h3>Using Expo</h3>
+      <p class="h3-desc">Expo provides a managed workflow that’s quick to start and ideal for prototyping and learning.
+      </p>
+      <pre><code class="language-bash">npx create-expo-app myApp
+cd myApp
+npm start</code></pre>
+
+      <h3>Using React Native CLI</h3>
+      <p class="h3-desc">The CLI yields full native control and is preferred for apps that need custom native modules.
+      </p>
+      <pre><code class="language-bash">npx react-native init MyApp
+cd MyApp</code></pre>
+    </section>
+    <hr class="section-divider">
+
+    <!-- STEP 3 -->
+    <section id="run-android">
+      <h2>Run App on Android Emulator</h2>
+
+      <ul>
+        <li>Install Android Studio</li>
+        <li>Open Virtual Device Manager</li>
+        <li>Create and start an emulator</li>
+      </ul>
+
+      <h3>Run using Expo</h3>
+      <p class="h3-desc">Launch the Metro bundler and press <code>a</code> to open the app on an Android emulator.</p>
+      <pre><code class="language-bash">npm start
+Press "a" to run on Android emulator</code></pre>
+
+      <h3>Run using CLI</h3>
+      <p class="h3-desc">Use this command to build and install the app directly on a connected emulator or device.</p>
+      <pre><code class="language-bash">npx react-native run-android</code></pre>
+    </section>
+    <hr class="section-divider">
+
+    <!-- STEP 4 -->
+    <section id="project-files">
+      <h2>Project Files</h2>
+    <p>When you open your project, you'll see several files. Here are the most important ones to focus on:</p>
+    <ul>
+      <li>
+        <strong>App.js</strong> – This is the entry point of your app. It is where you will write your code and build the user interface.
+      </li>
+      <li>
+        <strong>assets/</strong> – A folder for images and fonts. <em>(Expo creates this by default; for CLI projects, you usually create this folder manually).</em>
+      </li>
+      <li>
+        <strong>package.json</strong> – This file lists the libraries (dependencies) your project uses and scripts to run the app.
+      </li>
+      <li>
+        <strong>node_modules/</strong> – This folder contains the actual code for your installed libraries. <em>You generally do not need to touch this folder.</em>
+      </li>
+      <li>
+        <strong>android/ & ios/</strong> – These folders contain the native code for Android and iOS. <em>(Visible in CLI projects. Beginners should generally not touch these).</em>
+      </li>
+    </ul>
+    </section>
+    <hr class="section-divider">
+
+    <!-- APP.JS -->
+    <section id="app-example">
+      <h2>Basic App.js Example</h2>
+
+      <pre><code class="language-jsx">import React from 'react';
+import &#123; View, Text &#125; from 'react-native';
+
+const App = () =&gt; {
+  return (
+    &lt;View&gt;
+      &lt;Text&gt;Hello World&lt;/Text&gt;
+    &lt;/View&gt;
+  );
+};
+
+export default App;</code></pre>
+    </section>
+    <hr class="section-divider">
+
+    <section id="basic-components">
+      <h2>Basic Native Components</h2>
+      <h3>View</h3>
+      <p>
+        View is the most basic container component in React Native.
+        It is used to structure layout and group other components, similar to a div in web development.
+      </p>
+      <p><strong>Purpose:</strong> Container (like div in web)</p>
+      <p><strong>Use cases:</strong> Layout, grouping UI</p>
+      <pre><code class="language-jsx">&lt;View style=&#123;&#123; padding: 16 &#125;&#125;&gt;
+  &lt;Text&gt;Hello&lt;/Text&gt;
+&lt;/View&gt;</code></pre>
+
+      <h3>Text</h3>
+      <p>
+        Text is used to display text content on the screen.
+        Every text shown in a React Native app must be wrapped inside a Text component.
+      </p>
+      <p><strong>Purpose:</strong> Display text</p>
+      <p><strong>Important note:</strong> Only Text can render text</p>
+      <pre><code class="language-jsx">&lt;Text style=&#123;&#123; fontSize: 18 &#125;&#125;&gt;Welcome&lt;/Text&gt;</code></pre>
+
+      <h3>Image</h3>
+      <p>
+        Image is used to display images from local files or network URLs.
+        Width and height must be provided to display the image correctly.
+      </p>
+      <p><strong>Purpose:</strong> Show images (local & remote)</p>
+      <p><strong>Beginner confusion:</strong> Source syntax</p>
+      <pre><code class="language-jsx">&lt;Image
+  source=&#123;&#123; uri: 'https://reactnative.dev/img/tiny_logo.png' &#125;&#125;
+  style=&#123;&#123; width: 100, height: 100 &#125;&#125;
+/&gt;</code></pre>
+
+      <h3>TextInput</h3>
+      <p>
+        TextInput allows the user to enter text such as email, password, or search input.
+        It is commonly used with state to capture user input.
+      </p>
+      <p><strong>Purpose:</strong> User input</p>
+      <p><strong>Common props beginners must know:</strong> value, onChangeText, placeholder</p>
+      <pre><code class="language-jsx">&lt;TextInput
+  placeholder="Enter email"
+  value=&#123;name&#125;
+  onChangeText=&#123;setName&#125;
+/&gt;</code></pre>
+
+      <h3>ScrollView</h3>
+      <p>
+        ScrollView allows scrolling of content vertically or horizontally.
+        It should be used for small amounts of scrollable content.
+      </p>
+      <p><strong>Purpose:</strong> Scrollable content</p>
+      <p><strong>Warning for beginners:</strong> Not good for large lists</p>
+      <pre><code class="language-jsx">&lt;ScrollView&gt;
+  &lt;Text&gt;Item 1&lt;/Text&gt;
+  &lt;Text&gt;Item 2&lt;/Text&gt;
+&lt;/ScrollView&gt;</code></pre>
+
+      <h3>FlatList</h3>
+      <p>
+        FlatList is used to efficiently render large lists of data.
+        It provides better performance compared to ScrollView for long lists.
+      </p>
+      <p><strong>Purpose:</strong> Efficient lists</p>
+      <p><strong>Why it is important:</strong> Used everywhere (feeds, lists)</p>
+      <pre><code class="language-jsx">&lt;FlatList
+  data=&#123;[{ id: '1', title: 'Apple' }]&#125;
+  keyExtractor=&#123;item =&gt; item.id&#125;
+  renderItem=&#123;(&#123; item &#125;) =&gt; &lt;Text&gt;&#123;item.title&#125;&lt;/Text&gt;&#125;
+/&gt;</code></pre>
+
+      <h3>Button</h3>
+      <p>
+        A basic button component that renders the platform's standard button.
+      </p>
+      <p><strong>Purpose:</strong> Simple triggers</p>
+      <p><strong>Note:</strong> We mostly do <strong>not</strong> use this because it cannot be styled easily. We use <strong>TouchableOpacity</strong> instead.</p>
+      <pre><code class="language-jsx">&lt;Button
+  title="Click Me"
+  onPress=&#123;() =&gt; console.log('Pressed')&#125;
+/&gt;</code></pre>
+
+      <h3>TouchableOpacity</h3>
+      <p>
+        TouchableOpacity is a wrapper that makes its children clickable.
+        It reduces the opacity of the wrapped view when pressed, providing visual feedback.
+      </p>
+      <p><strong>Purpose:</strong> Custom buttons & interactions</p>
+      <p><strong>Why use it:</strong> The standard <code>Button</code> component has limited styling options.</p>
+      <pre><code class="language-jsx">&lt;TouchableOpacity
+  onPress=&#123;() =&gt; console.log('Pressed')&#125;
+  style=&#123;&#123; backgroundColor: 'blue', padding: 10 &#125;&#125;&gt;
+  &lt;Text style=&#123;&#123; color: 'white' &#125;&#125;&gt;Press Me&lt;/Text&gt;
+&lt;/TouchableOpacity&gt;</code></pre>
+
+      <h3>ActivityIndicator</h3>
+      <p>
+        ActivityIndicator displays a circular loading spinner.
+        It is used to indicate to the user that an action is in progress, like fetching data.
+      </p>
+      <p><strong>Purpose:</strong> Loading spinner</p>
+      <p><strong>Common props:</strong> size, color</p>
+      <pre><code class="language-jsx">&lt;ActivityIndicator size="large" color="#0000ff" /&gt;</code></pre>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- PROPS -->
+    <section id="props">
+      <h2>Props in React Native</h2>
+      <p>
+        Props (short for properties) allow you to pass data from a parent component to a child component.
+        They are read-only and cannot be modified by the child component.
+      </p>
+      <pre><code class="language-jsx">import { Text, View } from 'react-native';
+
+// Child Component
+const Greeting = (props) => {
+  return &lt;Text&gt;Hello, {props.name}!&lt;/Text&gt;;
+};
+
+// Parent Component
+const App = () => {
+  return (
+    &lt;View&gt;
+      &lt;Greeting name="Alice" /&gt;
+      &lt;Greeting name="Bob" /&gt;
+    &lt;/View&gt;
+  );
+};</code></pre>
+    </section>
+    <hr class="section-divider">
+
+    <!-- STATE -->
+    <section id="state">
+      <h2>State in React Native</h2>
+      <p>
+        State represents data that changes over time, such as user input or form values.
+        When state changes, React re-renders the component to reflect the update.
+      </p>
+      <pre><code class="language-jsx">const [name, setName] = useState('');
+
+&lt;TextInput
+  value=&#123;name&#125;
+  onChangeText=&#123;setName&#125;
+/&gt;
+
+&lt;Text&gt;Hello &#123;name&#125;&lt;/Text&gt;</code></pre>
+    </section>
+    <hr class="section-divider">
+
+    <!-- CONDITIONAL RENDERING -->
+    <section id="conditional-rendering">
+      <h2>Conditional Rendering</h2>
+      <p>
+        You can show or hide elements based on state using JavaScript operators like the ternary operator (<code>? :</code>) or logical AND (<code>&amp;&amp;</code>).
+      </p>
+      <pre><code class="language-jsx">import React, { useState } from 'react';
+import { View, Text, Button } from 'react-native';
+
+const App = () => {
+  const [isVisible, setIsVisible] = useState(false);
+
+  return (
+    &lt;View&gt;
+      &lt;Button title="Toggle" onPress={() => setIsVisible(!isVisible)} /&gt;
+
+      {/* Method 1: Show Text only if isVisible is true */}
+      {isVisible && &lt;Text&gt;Now you see me!&lt;/Text&gt;}
+
+      {/* Method 2: Show different text based on state (Ternary) */}
+      &lt;Text&gt;Status: {isVisible ? 'Active' : 'Inactive'}&lt;/Text&gt;
+    &lt;/View&gt;
+  );
+};</code></pre>
+    </section>
+    <hr class="section-divider">
+
+    <!-- USE EFFECT -->
+    <section id="use-effect">
+      <h2>useEffect & Lifecycle</h2>
+      <p>
+        <code>useEffect</code> handles side effects like data fetching, subscriptions, or timers.
+        It runs after the component renders.
+      </p>
+      <p><strong>Common Use Cases:</strong> API calls when screen loads, event listeners.</p>
+      <pre><code class="language-jsx">import { useEffect, useState } from 'react';
+import { Text } from 'react-native';
+
+const Timer = () => {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    // Runs on mount
+    const interval = setInterval(() => {
+      setCount(c => c + 1);
+    }, 1000);
+
+    // Cleanup function (runs on unmount)
+    return () => clearInterval(interval);
+  }, []); // Empty dependency array = run only once
+
+  return &lt;Text&gt;Count: {count}&lt;/Text&gt;;
+};</code></pre>
+    </section>
+    <hr class="section-divider">
+
+    <!-- NETWORKING -->
+    <section id="networking">
+      <h2>Networking (API Calls)</h2>
+      <p>
+        React Native uses the standard <strong>Fetch API</strong> to make network requests.
+        You can also use libraries like <strong>Axios</strong>.
+      </p>
+      <h3>Example: Fetching Data</h3>
+      <pre><code class="language-jsx">import React, { useEffect, useState } from 'react';
+import { View, Text, ActivityIndicator, FlatList } from 'react-native';
+
+const App = () => {
+  const [data, setData] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch('https://jsonplaceholder.typicode.com/users')
+      .then((response) => response.json())
+      .then((json) => setData(json))
+      .catch((error) => console.error(error))
+      .finally(() => setLoading(false));
+  }, []);
+
+  if (loading) return &lt;ActivityIndicator /&gt;;
+
+  return (
+    &lt;FlatList
+      data={data}
+      keyExtractor={({ id }) => id.toString()}
+      renderItem={({ item }) => &lt;Text&gt;{item.name}&lt;/Text&gt;}
+    /&gt;
+  );
+};</code></pre>
+    </section>
+    <hr class="section-divider">
+
+    <!-- SAFE AREA -->
+    <section id="safe-area">
+      <h2>SafeAreaView & SafeAreaProvider</h2>
+      <p>
+        To handle device notches and safe areas correctly, we use <code>SafeAreaProvider</code> and <code>SafeAreaView</code> (usually from <code>react-native-safe-area-context</code>).
+      </p>
+      <pre><code class="language-jsx">import { View, Text } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+
+const App = () => {
+  return (
+    &lt;SafeAreaProvider&gt;
+      &lt;SafeAreaView style=&#123;&#123; flex: 1 &#125;&#125;&gt;
+        &lt;View style=&#123;&#123; padding: 20 &#125;&#125;&gt;
+          &lt;Text&gt;Safe Content&lt;/Text&gt;
+        &lt;/View&gt;
+      &lt;/SafeAreaView&gt;
+    &lt;/SafeAreaProvider&gt;
+  );
+};</code></pre>
+      <h3>Why use them?</h3>
+      <p><strong>SafeAreaProvider</strong> calculates the safe insets for the device, and <strong>SafeAreaView</strong> applies padding to keep content visible.</p>
+      <h3>If we don't use them?</h3>
+      <p>Content will render behind the status bar (time/battery), camera notch, or home indicator, making it unreadable or unclickable.</p>
+    </section>
+    <hr class="section-divider">
+    <section id="styling">
+      <h2>Styling in React Native</h2>
+      <p>There are two main ways to style components in React Native: <strong>Inline Styles</strong> and <strong>StyleSheet</strong>.</p>
+
+      <h3>1. Inline Styles</h3>
+      <p class="h3-desc">You can write styles directly inside the component. This is the simplest way, similar to writing CSS in HTML style attributes.</p>
+      <pre><code class="language-jsx">&lt;Text style=&#123;&#123; color: 'blue', fontSize: 20 &#125;&#125;&gt;Hello World&lt;/Text&gt;</code></pre>
+
+      <h3>2. StyleSheet (Recommended)</h3>
+      <p class="h3-desc">For cleaner and more organized code, use <code>StyleSheet.create</code>. This keeps your styles separate from your logic, making it easier to read and maintain.</p>
+      <pre><code class="language-jsx">import React from 'react';
+import { StyleSheet, View, Text } from 'react-native';
+
+const App = () => {
+  return (
+    &lt;View style=&#123;styles.container&#125;&gt;
+      &lt;Text style=&#123;styles.title&#125;&gt;Hello React Native&lt;/Text&gt;
+    &lt;/View&gt;
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#f5f5f5',
+  },
+  title: {
+    fontSize: 24,
+    color: '#333',
+    fontWeight: 'bold',
+  }
+});</code></pre>
+
+      <p><strong>Which one to use?</strong> Use inline styles for quick testing. Use StyleSheet for everything else to keep your code professional.</p>
+    </section>
+    <hr class="section-divider">
+
+    <!-- FLEXBOX LAYOUT -->
+    <section id="flexbox-layout">
+      <h2>Layout with Flexbox</h2>
+      <p>
+        React Native uses Flexbox for layout. It allows you to arrange items in rows or columns and distribute space.
+        The main properties are <code>flexDirection</code>, <code>justifyContent</code>, and <code>alignItems</code>.
+      </p>
+      <pre><code class="language-jsx">import { View, StyleSheet } from 'react-native';
+
+const App = () => {
+  return (
+    &lt;View style={styles.container}&gt;
+      &lt;View style={styles.box} /&gt;
+      &lt;View style={styles.box} /&gt;
+    &lt;/View&gt;
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1, // Take up all available space
+    flexDirection: 'row', // Arrange children horizontally
+    justifyContent: 'space-around', // Distribute space between children
+    alignItems: 'center', // Center children vertically
+  },
+  box: {
+    width: 50,
+    height: 50,
+    backgroundColor: 'skyblue',
+  },
+});</code></pre>
+    </section>
+    <hr class="section-divider">
+
+    <!-- NAVIGATION -->
+    <section id="navigation">
+      <h2>Navigation</h2>
+      <p>React Navigation is the standard library for routing. Since we mostly use <strong>React Native CLI</strong>, these instructions are tailored for that workflow.</p>
+
+      <h3>1. Core Installation (Required)</h3>
+      <p>First, install the core library and dependencies required by all navigators.</p>
+      <pre><code class="language-bash">npm install @react-navigation/native react-native-screens react-native-safe-area-context</code></pre>
+      <p><em>Note: If you are on a Mac building for iOS, always run <code>npx pod-install ios</code> after installing new libraries.</em></p>
+
+      <h3>2. Stack Navigator</h3>
+      <p>Use this to transition between screens (like going from a List to Details).</p>
+      <p><strong>Install:</strong></p>
+      <pre><code class="language-bash">npm install @react-navigation/native-stack</code></pre>
+      <p><strong>Example:</strong></p>
+      <pre><code class="language-jsx">import * as React from 'react';
+import { View, Text, Button } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+
+const Stack = createNativeStackNavigator();
+
+function HomeScreen({ navigation }) {
+  return (
+    &lt;View&gt;
+      &lt;Text&gt;Home Screen&lt;/Text&gt;
+      &lt;Button title="Go to Details" onPress={() =&gt; navigation.navigate('Details')} /&gt;
+    &lt;/View&gt;
+  );
+}
+
+function DetailsScreen() {
+  return &lt;View&gt;&lt;Text&gt;Details Screen&lt;/Text&gt;&lt;/View&gt;;
+}
+
+export default function App() {
+  return (
+    &lt;NavigationContainer&gt;
+      &lt;Stack.Navigator&gt;
+        &lt;Stack.Screen name="Home" component={HomeScreen} /&gt;
+        &lt;Stack.Screen name="Details" component={DetailsScreen} /&gt;
+      &lt;/Stack.Navigator&gt;
+    &lt;/NavigationContainer&gt;
+  );
+}</code></pre>
+
+      <h3>3. Bottom Tabs Navigator</h3>
+      <p>Use this for a bottom menu bar to switch between main screens.</p>
+      <p><strong>Install:</strong></p>
+      <pre><code class="language-bash">npm install @react-navigation/bottom-tabs</code></pre>
+      <p><strong>Example:</strong></p>
+      <pre><code class="language-jsx">import { NavigationContainer } from '@react-navigation/native';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { View, Text } from 'react-native';
+
+const Tab = createBottomTabNavigator();
+
+function Home() { return &lt;View&gt;&lt;Text&gt;Home&lt;/Text&gt;&lt;/View&gt; }
+function Settings() { return &lt;View&gt;&lt;Text&gt;Settings&lt;/Text&gt;&lt;/View&gt; }
+
+export default function App() {
+  return (
+    &lt;NavigationContainer&gt;
+      &lt;Tab.Navigator&gt;
+        &lt;Tab.Screen name="Home" component={Home} /&gt;
+        &lt;Tab.Screen name="Settings" component={Settings} /&gt;
+      &lt;/Tab.Navigator&gt;
+    &lt;/NavigationContainer&gt;
+  );
+}</code></pre>
+
+      <h3>4. Drawer Navigator</h3>
+      <p>Use this for a side menu (hamburger menu).</p>
+      <p><strong>Install:</strong></p>
+      <pre><code class="language-bash">npm install @react-navigation/drawer react-native-gesture-handler react-native-reanimated</code></pre>
+      <p><strong>Example:</strong></p>
+      <pre><code class="language-jsx">import { NavigationContainer } from '@react-navigation/native';
+import { createDrawerNavigator } from '@react-navigation/drawer';
+import { View, Text } from 'react-native';
+
+const Drawer = createDrawerNavigator();
+
+function Home() { return &lt;View&gt;&lt;Text&gt;Home&lt;/Text&gt;&lt;/View&gt; }
+function Profile() { return &lt;View&gt;&lt;Text&gt;Profile&lt;/Text&gt;&lt;/View&gt; }
+
+export default function App() {
+  return (
+    &lt;NavigationContainer&gt;
+      &lt;Drawer.Navigator&gt;
+        &lt;Drawer.Screen name="Home" component={Home} /&gt;
+        &lt;Drawer.Screen name="Profile" component={Profile} /&gt;
+      &lt;/Drawer.Navigator&gt;
+    &lt;/NavigationContainer&gt;
+  );
+}</code></pre>
+
+    </section>
+    <hr class="section-divider">
+
+    <!-- FOLDER STRUCTURE -->
+    <section id="folder-structure">
+      <h2>Folder Structure Best Practices</h2>
+      <p>
+        As your app grows, keeping all files in the root folder becomes messy.
+        Here is a standard folder structure used in professional React Native projects:
+      </p>
+      <pre><code class="language-text">myApp/
+├── src/
+│   ├── assets/         # Images, fonts, icons
+│   ├── components/     # Reusable UI (Buttons, Cards, Headers)
+│   ├── screens/        # Full screen components (Home, Profile)
+│   ├── navigation/     # Navigation setup (Stack, Tabs)
+│   ├── services/       # API calls & backend logic
+│   ├── utils/          # Helpers, constants, themes
+│   └── App.js          # (Optional) Move App.js here or keep in root
+├── package.json
+└── ...</code></pre>
+      <p><strong>Tip:</strong> Always separate your <em>screens</em> (pages) from your <em>components</em> (reusable parts).</p>
+    </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="overlay" class="overlay"></div>
+
+  <button id="scrollTopBtn" title="Go to top">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 15l-6-6-6 6"></path>
+    </svg>
+  </button>
+
+  <script>
+    const mybutton = document.getElementById("scrollTopBtn");
+
+    window.onscroll = function() {
+      if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+        mybutton.style.display = "flex";
+      } else {
+        mybutton.style.display = "none";
+      }
+    };
+
+    mybutton.onclick = function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    // Mobile Menu Logic
+    const menuBtn = document.getElementById('menuBtn');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    const closeSidebar = document.getElementById('closeSidebar');
+
+    function toggleMenu() {
+      sidebar.classList.toggle('open');
+      overlay.classList.toggle('open');
+    }
+
+    menuBtn.addEventListener('click', toggleMenu);
+    closeSidebar.addEventListener('click', toggleMenu);
+    overlay.addEventListener('click', toggleMenu);
+
+    // Close sidebar when a link is clicked
+    sidebar.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      if (window.innerWidth <= 850) toggleMenu();
+    }));
+
+    // Active Section Highlighter
+    const sections = document.querySelectorAll("section");
+    const navLinks = document.querySelectorAll(".toc ul li a");
+
+    function highlightSidebar() {
+      const scrollY = window.scrollY;
+      let current = "";
+
+      // Handle the bottom of the page first to correctly highlight the last section
+      if ((window.innerHeight + scrollY) >= document.documentElement.scrollHeight - 50) {
+        current = sections.length > 0 ? sections[sections.length - 1].getAttribute("id") : "";
+      } else {
+        // Iterate backwards to find the current section
+        for (let i = sections.length - 1; i >= 0; i--) {
+          const section = sections[i];
+          const sectionTop = section.offsetTop;
+
+          if (scrollY >= sectionTop - 150) {
+            current = section.getAttribute("id");
+            break; // Found it, no need to continue
+          }
+        }
+      }
+
+      // Apply the 'active' class
+      navLinks.forEach((link) => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === `#${current}`) {
+          link.classList.add("active");
+
+          // Auto-scroll sidebar to keep active link in view
+          const sidebarList = sidebar.querySelector('ul');
+          const linkTop = link.offsetTop;
+          const linkBottom = linkTop + link.offsetHeight;
+          const listScrollTop = sidebarList.scrollTop;
+          const listHeight = sidebarList.clientHeight;
+
+          if (linkTop < listScrollTop) {
+            sidebarList.scrollTop = linkTop - 10;
+          } else if (linkBottom > listScrollTop + listHeight) {
+            sidebarList.scrollTop = linkBottom - listHeight + 10;
+          }
+        }
+      });
+    }
+
+    window.addEventListener("scroll", highlightSidebar);
+    highlightSidebar(); // Run on load
+  </script>
+
+  <!-- Optional: Prism.js for syntax highlighting -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</body>
+
+</html>
